@@ -54,7 +54,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(.separator())
         menu.addItem(withTitle: "Настройки…", action: #selector(showSettings), keyEquivalent: ",")
         menu.addItem(withTitle: "О программе…", action: #selector(showAbout), keyEquivalent: "")
-        menu.addItem(withTitle: "Выход", action: #selector(quit), keyEquivalent: "q")
+        menu.addItem(withTitle: "Выход", action: #selector(quit), keyEquivalent: "")
         for item in menu.items { item.target = self }
         exclusionMenu = AppExclusionMenu(model: model)
         menu.insertItem(exclusionMenu.item, at: 5)
@@ -112,7 +112,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let menu = NSMenu()
         let appItem = NSMenuItem()
         appItem.submenu = NSMenu()
-        appItem.submenu?.addItem(withTitle: "Завершить LSwitcher", action: #selector(quit), keyEquivalent: "q").target = self
+        appItem.submenu?.addItem(withTitle: "Скрыть окно LSwitcher", action: #selector(hideSettings), keyEquivalent: "q").target = self
         menu.addItem(appItem)
         let edit = NSMenuItem(title: "Правка", action: nil, keyEquivalent: "")
         edit.submenu = NSMenu(title: "Правка")
@@ -208,5 +208,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         NSApp.activate(ignoringOtherApps: true)
         window?.makeKeyAndOrderFront(nil)
     }
+    @objc private func hideSettings() { window?.orderOut(nil) }
     @objc private func quit() { NSApp.terminate(nil) }
 }
