@@ -186,6 +186,22 @@ final class AppModel: ObservableObject {
             ?? identifier
         return (name, NSImage(systemSymbolName: "app.dashed", accessibilityDescription: nil)!)
     }
+    func restartForAccess() {
+        // Wait for the single-instance lock to be released before reopening this exact bundle.
+        let launcher = Process()
+        launcher.executableURL = URL(fileURLWithPath: "/bin/sh")
+        launcher.arguments = ["-c", """
+            while kill -0 "$1" 2>/dev/null; do /bin/sleep 0.1; done
+            exec /usr/bin/open "$2" --args --show-access
+            """, "restart", String(ProcessInfo.processInfo.processIdentifier), Bundle.main.bundlePath]
+        do {
+            try launcher.run()
+            NSApp.terminate(nil)
+        } catch {
+            NSAlert(error: error).runModal()
+        }
+    }
+
     func openAccess(_ monitoring: Bool = false) {
         if monitoring { CGRequestListenEventAccess() }
         else {

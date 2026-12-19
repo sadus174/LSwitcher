@@ -264,8 +264,14 @@ struct SettingsView: View {
                     Button("Проверить снова", action: model.retry).buttonStyle(.bordered)
                 }
             }
-            Text("После изменения доступа нажмите «Проверить снова». Если macOS запросит перезапуск, завершите LSwitcher через значок в строке меню и откройте заново.")
-                .font(.system(size: 11)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            if !model.accessibility || !model.listening || !model.posting {
+                HStack {
+                    Text("Если оба разрешения уже включены в macOS, перезапустите LSwitcher. ⌘Q только скрывает настройки.")
+                        .font(.system(size: 11)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    Button("Перезапустить LSwitcher", action: model.restartForAccess)
+                        .disabled(model.testing)
+                }
+            }
             card {
                 Text("Диагностика ввода").font(.system(size: 15, weight: .semibold))
                 HStack(spacing: 12) {

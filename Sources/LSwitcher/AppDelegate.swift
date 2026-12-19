@@ -26,6 +26,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         NSApp.setActivationPolicy(.accessory)
         installEditMenu()
         model = AppModel()
+        if CommandLine.arguments.contains("--show-access") { model.page = .access }
         statusItem = NSStatusBar.system.statusItem(withLength: 30)
         statusItem.autosaveName = "LSwitcher.StatusItem"
         statusItem.isVisible = true
